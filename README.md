@@ -1,6 +1,8 @@
 # Cough Classification Results
 
-Angular web app presenting the COVID-19 cough-classification results.
+The [executed notebook](780_proj.ipynb) and [PDF report](780_proj.pdf) document the project's
+methodology, experiments, and findings. The Angular web app provides an additional interactive
+presentation of the same work.
 
 ## Run locally
 
