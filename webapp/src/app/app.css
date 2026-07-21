@@ -1,0 +1,14 @@
+.skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 20; background: #fff; color: #000; padding: .7rem 1rem; }
+.skip-link:focus { top: 1rem; }
+.site-header { position: sticky; top: 0; z-index: 10; background: #050505; border-bottom: 1px solid #333; }
+.brand-row, nav { max-width: 1240px; margin: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.brand-row { display: flex; align-items: baseline; gap: 1rem; padding-top: 1rem; }
+.brand { color: #fff; text-decoration: none; font-size: 1.05rem; font-weight: 700; letter-spacing: .02em; }
+.descriptor { color: #888; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; }
+nav { display: flex; overflow-x: auto; scrollbar-width: thin; }
+nav a { color: #aaa; flex: 0 0 auto; padding: .85rem 1.2rem .75rem 0; margin-right: 1.25rem; text-decoration: none; border-bottom: 2px solid transparent; }
+nav a:hover, nav a.active { color: #fff; border-bottom-color: #fff; }
+main { min-height: 70vh; }
+footer { border-top: 1px solid #292929; color: #777; padding: 2rem clamp(1rem, 4vw, 3rem); font-size: .85rem; }
+footer p { max-width: 1240px; margin: auto; }
+@media (max-width: 540px) { .descriptor { display: none; } .brand-row { padding-top: .75rem; } nav a { font-size: .9rem; } }

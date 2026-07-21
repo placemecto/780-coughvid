@@ -1,0 +1,33 @@
+# Python environments, caches, and test output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Downloaded datasets and generated research artifacts
+data/embeddings/
+data/raw/
+outputs/
+*.npy
+*.npz
+*.keras
+*.joblib
+*.pkl
+*.wav
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

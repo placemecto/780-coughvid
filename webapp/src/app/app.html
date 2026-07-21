@@ -1,0 +1,16 @@
+<a class="skip-link" href="#main">Skip to research results</a>
+<header class="site-header">
+  <div class="brand-row">
+    <a class="brand" routerLink="/about">Cough / COVID-19</a>
+    <span class="descriptor">HeAR embedding study</span>
+  </div>
+  <nav aria-label="Research sections">
+    @for (link of links; track link[0]) {
+      <a [routerLink]="link[0]" routerLinkActive="active">{{ link[1] }}</a>
+    }
+  </nav>
+</header>
+<main id="main"><router-outlet /></main>
+<footer>
+  <p>Exploratory research presentation. These models are not clinical diagnostic tools.</p>
+</footer>
