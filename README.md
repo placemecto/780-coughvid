@@ -64,9 +64,11 @@ COVID-19-labeled test recordings.
 
 ## Launch the web application
 
-Install [Node.js](https://nodejs.org/) 22.22.3 or newer, then run from the repository root:
+macOS does not include Node.js. Install the pinned release using the built-in `curl` and `installer`
+commands, then run the app from the repository root:
 
 ```bash
+curl -fsSL https://nodejs.org/dist/v22.22.3/node-v22.22.3.pkg -o /tmp/node.pkg && sudo installer -pkg /tmp/node.pkg -target /
 cd webapp
 npm install
 npm start -- --open
@@ -142,8 +144,6 @@ Place a Kaggle API credential at `./kaggle.json`:
 }
 ```
 
-The file is gitignored. Do not commit it.
-
 HeAR is gated on Hugging Face. Accept the model terms at
 <https://huggingface.co/google/hear>, then authenticate locally:
 
@@ -199,21 +199,6 @@ The exporter writes:
 - HeAR and Wav2Vec2 MLP training histories.
 
 It also writes `outputs/embedding_model_comparison.csv` for a compact machine-readable comparison.
-
-## Testing
-
-Run all test suites:
-
-```bash
-uv run python -m unittest discover -s tests -v
-cd webapp
-npm test -- --watch=false
-npm run build
-```
-
-The Python tests validate the JSON schema on synthetic results and confirm that exported metrics
-match the generated comparison CSVs. Angular tests cover routing, data loading and errors, formatting,
-paired chart context, and conditional MLP learning curves.
 
 ## Limitations
 
