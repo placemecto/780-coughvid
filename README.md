@@ -64,6 +64,8 @@ COVID-19-labeled test recordings.
 
 ## Launch the web application
 
+The deployed application is available at <https://placemecto.github.io/780-coughvid/>.
+
 macOS does not include Node.js. Install the pinned release using the built-in `curl` and `installer`
 commands, then run the app from the repository root:
 
