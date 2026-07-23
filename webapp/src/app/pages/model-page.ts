@@ -14,7 +14,7 @@ interface ModelCopy {
 const copy: Record<ModelKey, ModelCopy> = {
   logistic_regression: {
     eyebrow: 'Model results', headline: 'Logistic regression',
-    rationale: 'Regularized logistic regression asks whether COVID-19 and healthy cough embeddings are separated by one weighted linear boundary. Class weighting offsets the large healthy majority, while strong regularization limits dependence on individual embedding dimensions.',
+    rationale: 'Logistic regression asks whether COVID-19 and healthy cough embeddings are separated by one linear boundary. We standardize each representation using its training split, use SMOTE to generate synthetic COVID-19 training examples until the classes are balanced, and fit an L2-penalized SAGA model. Validation and test recordings are never oversampled.',
   },
   svm: {
     eyebrow: 'Model results', headline: 'RBF support vector machine',
@@ -52,6 +52,7 @@ export function hasLearningCurves(modelKey: ModelKey, comparison: EmbeddingCompa
           <p class="result-summary"><strong>Embedding comparison.</strong> {{ comparisonText(comparison) }}</p>
         </section>
         <section class="section"><p class="eyebrow">Model specification</p><h2>Configuration</h2><p class="section-intro">The classifier settings are held constant across representations. Each embedding receives its own validation-selected macro-F1 threshold; neither threshold uses test labels.</p>
+          @if (modelKey === 'logistic_regression') { <p class="section-intro">The scaler is fitted only on the original training features and then applied unchanged to validation and test features. SMOTE runs afterward on the scaled training split only, preserving every healthy example while synthesizing minority-class neighbors. The model reports probabilities, and its final classification cutoff is selected on validation macro-F1 before held-out testing.</p> }
           <div class="table-wrap"><table><thead><tr><th>Representation</th><th>Dimensions</th><th>Selected threshold</th></tr></thead><tbody><tr><td>HeAR</td><td>512</td><td>{{ hear.threshold.toFixed(3) }}</td></tr><tr><td>Wav2Vec2</td><td>768</td><td>{{ wav.threshold.toFixed(3) }}</td></tr></tbody></table></div>
           <div class="table-wrap"><table><thead><tr><th>Shared setting</th><th>Value</th></tr></thead><tbody>@for (entry of hear.config | keyvalue; track entry.key) { <tr><td>{{ entry.key.replaceAll('_', ' ') }}</td><td>{{ config(entry.value) }}</td></tr> }</tbody></table></div>
         </section>

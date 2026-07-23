@@ -1,10 +1,10 @@
 """Central configuration for all three classifier approaches."""
 
 LOGISTIC_REGRESSION_SETTINGS = {
-    "C": 0.001,
+    "l1_ratio": 0,
     "class_weight": "balanced",
-    "max_iter": 3000,
-    "random_state": 42,
+    "random_state": 131,
+    "solver": "saga",
 }
 
 RBF_SVM_SETTINGS = {

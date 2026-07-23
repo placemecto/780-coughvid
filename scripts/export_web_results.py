@@ -20,6 +20,7 @@ from utils.evaluation import (
     classification_metrics,
     export_research_results,
     prepare_hear_experiment,
+    results_table,
 )
 
 
@@ -101,6 +102,12 @@ def build_payload(output: Path, history_path: Path | None = None) -> Path:
     pd.DataFrame(comparison_rows).to_csv(
         ROOT / "outputs/embedding_model_comparison.csv", index=False
     )
+    results_table({
+        result.name: result for result in hear_results.values()
+    }).to_csv(ROOT / "outputs/final_model_comparison.csv")
+    results_table({
+        f"Wav2Vec2 {result.name.lower()}": result for result in wav_results.values()
+    }).to_csv(ROOT / "outputs/wav2vec2_final_model_comparison.csv")
     return export_research_results(
         data, hear_results, output, full_metadata=pd.read_csv(metadata_path),
         embedding_comparisons={
