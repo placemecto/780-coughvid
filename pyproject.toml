@@ -19,6 +19,7 @@ dependencies = [
     "tqdm>=4.68.0",
     "transformers>=4.57,<5",
     "xgboost>=3.3.0",
+    "imbalanced-learn>=0.14.2",
 ]
 
 [dependency-groups]
